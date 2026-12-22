@@ -169,8 +169,15 @@ app.get("/guest", (req, res) => {
 // =====================
 // Only the build output is exposed — server.js, .env and node_modules are no
 // longer reachable over HTTP the way they were when the repo root was served.
-app.use("/assets", express.static(path.join(DIST, "assets")));
-app.use(requireAuth, express.static(DIST, { index: "index.html" }));
+// Public Vite assets required by the login page
+app.use("/assets", express.static(
+  path.join(DIST, "assets")
+));
+
+// Protected application pages
+app.use(requireAuth, express.static(DIST, {
+  index: "index.html"
+}));;
 
 // =====================
 // Server-side response cache (prevents repeat TMDB hits)
